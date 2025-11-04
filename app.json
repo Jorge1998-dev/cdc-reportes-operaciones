@@ -1,7 +1,7 @@
 {
   "id": "10f6ed0f-70d2-4b9c-93fa-8396572a5075",
-  "name": "cdc",
-  "publisher": "Default Publisher",
+  "name": "CDC Reportes Operaciones",
+  "publisher": "DevsCDC",
   "version": "1.0.0.0",
   "brief": "",
   "description": "",
@@ -46,6 +46,12 @@
       "name": "OPT - Nicaragua POS",
       "publisher": "Optimus Business Transformation",
       "version": "3.0.0.2"
+    },
+    {
+      "id": "fdcbc018-1aa4-4dfe-9535-1b65be1504c7",
+      "name": "CDCN-Reports",
+      "publisher": "Optimus Business Transformation",
+      "version": "1.0.3.3"
     }
   ],
   "screenshots": [],
@@ -54,7 +60,7 @@
   "idRanges": [
     {
       "from": 50600,
-      "to": 50699
+      "to": 50899
     }
   ],
   "resourceExposurePolicy": {

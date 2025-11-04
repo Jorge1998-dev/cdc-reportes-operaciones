@@ -1,0 +1,319 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Report xmlns="http://schemas.microsoft.com/sqlserver/reporting/2016/01/reportdefinition" xmlns:rd="http://schemas.microsoft.com/SQLServer/reporting/reportdesigner">
+  <AutoRefresh>0</AutoRefresh>
+  <DataSources>
+    <DataSource Name="DataSource">
+      <ConnectionProperties>
+        <DataProvider>SQL</DataProvider>
+        <ConnectString />
+      </ConnectionProperties>
+      <rd:SecurityType>None</rd:SecurityType>
+    </DataSource>
+  </DataSources>
+  <ReportSections>
+    <ReportSection>
+      <Body>
+        <Height>2in</Height>
+        <Style />
+      </Body>
+      <Width>6.5in</Width>
+      <Page>
+        <Style />
+      </Page>
+    </ReportSection>
+  </ReportSections>
+  <ReportParameters>
+    <ReportParameter Name="l_Page">
+      <DataType>String</DataType>
+      <DefaultValue>
+        <Values>
+          <Value>l_Page</Value>
+        </Values>
+      </DefaultValue>
+      <Prompt>l_Page</Prompt>
+    </ReportParameter>
+    <ReportParameter Name="l_ReportName">
+      <DataType>String</DataType>
+      <DefaultValue>
+        <Values>
+          <Value>l_ReportName</Value>
+        </Values>
+      </DefaultValue>
+      <Prompt>l_ReportName</Prompt>
+    </ReportParameter>
+    <ReportParameter Name="l_TransDate">
+      <DataType>String</DataType>
+      <DefaultValue>
+        <Values>
+          <Value>l_TransDate</Value>
+        </Values>
+      </DefaultValue>
+      <Prompt>l_TransDate</Prompt>
+    </ReportParameter>
+    <ReportParameter Name="l_TransTime">
+      <DataType>String</DataType>
+      <DefaultValue>
+        <Values>
+          <Value>l_TransTime</Value>
+        </Values>
+      </DefaultValue>
+      <Prompt>l_TransTime</Prompt>
+    </ReportParameter>
+    <ReportParameter Name="l_PosTerminalNo">
+      <DataType>String</DataType>
+      <DefaultValue>
+        <Values>
+          <Value>l_PosTerminalNo</Value>
+        </Values>
+      </DefaultValue>
+      <Prompt>l_PosTerminalNo</Prompt>
+    </ReportParameter>
+    <ReportParameter Name="l_StoreNo">
+      <DataType>String</DataType>
+      <DefaultValue>
+        <Values>
+          <Value>l_StoreNo</Value>
+        </Values>
+      </DefaultValue>
+      <Prompt>l_StoreNo</Prompt>
+    </ReportParameter>
+    <ReportParameter Name="l_StoreName">
+      <DataType>String</DataType>
+      <DefaultValue>
+        <Values>
+          <Value>l_StoreName</Value>
+        </Values>
+      </DefaultValue>
+      <Prompt>l_StoreName</Prompt>
+    </ReportParameter>
+    <ReportParameter Name="l_ReceiptNo">
+      <DataType>String</DataType>
+      <DefaultValue>
+        <Values>
+          <Value>l_ReceiptNo</Value>
+        </Values>
+      </DefaultValue>
+      <Prompt>l_ReceiptNo</Prompt>
+    </ReportParameter>
+    <ReportParameter Name="l_TransactionStatus">
+      <DataType>String</DataType>
+      <DefaultValue>
+        <Values>
+          <Value>l_TransactionStatus</Value>
+        </Values>
+      </DefaultValue>
+      <Prompt>l_TransactionStatus</Prompt>
+    </ReportParameter>
+    <ReportParameter Name="l_CreatedByStaffID">
+      <DataType>String</DataType>
+      <DefaultValue>
+        <Values>
+          <Value>l_CreatedByStaffID</Value>
+        </Values>
+      </DefaultValue>
+      <Prompt>l_CreatedByStaffID</Prompt>
+    </ReportParameter>
+    <ReportParameter Name="l_StaffName">
+      <DataType>String</DataType>
+      <DefaultValue>
+        <Values>
+          <Value>l_StaffName</Value>
+        </Values>
+      </DefaultValue>
+      <Prompt>l_StaffName</Prompt>
+    </ReportParameter>
+    <ReportParameter Name="l_Number">
+      <DataType>String</DataType>
+      <DefaultValue>
+        <Values>
+          <Value>l_Number</Value>
+        </Values>
+      </DefaultValue>
+      <Prompt>l_Number</Prompt>
+    </ReportParameter>
+    <ReportParameter Name="l_Description">
+      <DataType>String</DataType>
+      <DefaultValue>
+        <Values>
+          <Value>l_Description</Value>
+        </Values>
+      </DefaultValue>
+      <Prompt>l_Description</Prompt>
+    </ReportParameter>
+    <ReportParameter Name="l_Quantity">
+      <DataType>String</DataType>
+      <DefaultValue>
+        <Values>
+          <Value>l_Quantity</Value>
+        </Values>
+      </DefaultValue>
+      <Prompt>l_Quantity</Prompt>
+    </ReportParameter>
+    <ReportParameter Name="l_Price">
+      <DataType>String</DataType>
+      <DefaultValue>
+        <Values>
+          <Value>l_Price</Value>
+        </Values>
+      </DefaultValue>
+      <Prompt>l_Price</Prompt>
+    </ReportParameter>
+    <ReportParameter Name="l_NetPrice">
+      <DataType>String</DataType>
+      <DefaultValue>
+        <Values>
+          <Value>l_NetPrice</Value>
+        </Values>
+      </DefaultValue>
+      <Prompt>l_NetPrice</Prompt>
+    </ReportParameter>
+    <ReportParameter Name="l_DiscountAmount">
+      <DataType>String</DataType>
+      <DefaultValue>
+        <Values>
+          <Value>l_DiscountAmount</Value>
+        </Values>
+      </DefaultValue>
+      <Prompt>l_DiscountAmount</Prompt>
+    </ReportParameter>
+    <ReportParameter Name="l_Amount">
+      <DataType>String</DataType>
+      <DefaultValue>
+        <Values>
+          <Value>l_Amount</Value>
+        </Values>
+      </DefaultValue>
+      <Prompt>l_Amount</Prompt>
+    </ReportParameter>
+    <ReportParameter Name="l_SalesType">
+      <DataType>String</DataType>
+      <DefaultValue>
+        <Values>
+          <Value>l_SalesType</Value>
+        </Values>
+      </DefaultValue>
+      <Prompt>l_SalesType</Prompt>
+    </ReportParameter>
+  </ReportParameters>
+  <Code>Public Function BlankZero(ByVal Value As Decimal)
+    if Value = 0 then
+        Return ""
+    end if
+    Return Value
+End Function
+
+Public Function BlankPos(ByVal Value As Decimal)
+    if Value &gt; 0 then
+        Return ""
+    end if
+    Return Value
+End Function
+
+Public Function BlankZeroAndPos(ByVal Value As Decimal)
+    if Value &gt;= 0 then
+        Return ""
+    end if
+    Return Value
+End Function
+
+Public Function BlankNeg(ByVal Value As Decimal)
+    if Value &lt; 0 then
+        Return ""
+    end if
+    Return Value
+End Function
+
+Public Function BlankNegAndZero(ByVal Value As Decimal)
+    if Value &lt;= 0 then
+        Return ""
+    end if
+    Return Value
+End Function
+</Code>
+  <Language>=User!Language</Language>
+  <ConsumeContainerWhitespace>true</ConsumeContainerWhitespace>
+  <rd:ReportUnitType>Inch</rd:ReportUnitType>
+  <rd:ReportID>0eeb6585-38ae-40f1-885b-8d50088d51b4</rd:ReportID>
+  <DataSets>
+    <DataSet Name="DataSet_Result">
+      <Fields>
+        <Field Name="TransDate">
+          <DataField>TransDate</DataField>
+        </Field>
+        <Field Name="TransTime">
+          <DataField>TransTime</DataField>
+        </Field>
+        <Field Name="PosTerminalNo">
+          <DataField>PosTerminalNo</DataField>
+        </Field>
+        <Field Name="StoreNo">
+          <DataField>StoreNo</DataField>
+        </Field>
+        <Field Name="StoreName">
+          <DataField>StoreName</DataField>
+        </Field>
+        <Field Name="ReceiptNo">
+          <DataField>ReceiptNo</DataField>
+        </Field>
+        <Field Name="TransactionStatus">
+          <DataField>TransactionStatus</DataField>
+        </Field>
+        <Field Name="CreatedByStaffID">
+          <DataField>CreatedByStaffID</DataField>
+        </Field>
+        <Field Name="StaffName">
+          <DataField>StaffName</DataField>
+        </Field>
+        <Field Name="Number">
+          <DataField>Number</DataField>
+        </Field>
+        <Field Name="Description">
+          <DataField>Description</DataField>
+        </Field>
+        <Field Name="Quantity">
+          <DataField>Quantity</DataField>
+        </Field>
+        <Field Name="QuantityFormat">
+          <DataField>QuantityFormat</DataField>
+        </Field>
+        <Field Name="Price">
+          <DataField>Price</DataField>
+        </Field>
+        <Field Name="PriceFormat">
+          <DataField>PriceFormat</DataField>
+        </Field>
+        <Field Name="NetPrice">
+          <DataField>NetPrice</DataField>
+        </Field>
+        <Field Name="NetPriceFormat">
+          <DataField>NetPriceFormat</DataField>
+        </Field>
+        <Field Name="DiscountAmount">
+          <DataField>DiscountAmount</DataField>
+        </Field>
+        <Field Name="DiscountAmountFormat">
+          <DataField>DiscountAmountFormat</DataField>
+        </Field>
+        <Field Name="Amount">
+          <DataField>Amount</DataField>
+        </Field>
+        <Field Name="AmountFormat">
+          <DataField>AmountFormat</DataField>
+        </Field>
+        <Field Name="SalesType">
+          <DataField>SalesType</DataField>
+        </Field>
+        <Field Name="NCF_Nos__OPT">
+          <DataField>NCF_Nos__OPT</DataField>
+        </Field>
+        <Field Name="NCF_OPT">
+          <DataField>NCF_OPT</DataField>
+        </Field>
+      </Fields>
+      <Query>
+        <DataSourceName>DataSource</DataSourceName>
+        <CommandText />
+      </Query>
+    </DataSet>
+  </DataSets>
+</Report>
