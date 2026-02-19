@@ -106,6 +106,10 @@ report 50602 "CDC Ventas por Producto"
             {
                 DecimalPlaces = 5;
             }
+            column(Periodic_Disc__Group;"Periodic Disc. Group") 
+            {
+                
+            }
             // column(CostoTotal; CostAmount * (Quantity * -1))
             // {
             // }
