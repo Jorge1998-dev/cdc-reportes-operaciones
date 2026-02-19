@@ -64,15 +64,32 @@ report 50607 "CDC Lineas Anuladas"
             column(SalesType; "Sales Type")
             {
             }
-            dataitem("LSC Transaction Header";"LSC Transaction Header"){
+            dataitem("LSC Transaction Header"; "LSC Transaction Header")
+            {
                 DataItemLink = "Receipt No." = field("Receipt No.");
 
-                column(NCF_Nos__OPT;"NCF Nos. OPT")
+                column(NCF_Nos__OPT; "NCF Nos. OPT")
                 {
                 }
-                column(NCF_OPT;"NCF OPT")
+                column(NCF_OPT; "NCF OPT")
                 {
                 }
+                dataitem("LSC Hosp. Order KOT Status"; "LSC Hosp. Order KOT Status")
+                {
+                    DataItemLink = "Receipt No." = field("Receipt No.");
+                    column(Estacion; Estacion)
+                    {
+                    }
+                    trigger OnAfterGetRecord()
+                    begin
+                        if "Confirmed by Expeditor Station" = true then
+                            Estacion := 'COCINA'
+                        else
+                            Estacion := 'BAR';
+                    end;
+                }
+
+
             }
             trigger OnPreDataItem()
             begin
@@ -142,18 +159,13 @@ report 50607 "CDC Lineas Anuladas"
 
     var
 
-        Store:
-            record "LSC Store";
-        StoreName:
-                        text;
-        Staff:
-                        record "LSC Staff";
-        StaffName:
-                        text;
-        TxnStatus:
-                        Text;
-        InvoicedTransLbl:
-                        Label 'Invoiced Transaction';
-        VoidedTransLbl:
-                        Label 'Voided Transaction';
+        Store: record "LSC Store";
+        StoreName: text;
+        Staff: record "LSC Staff";
+        StaffName: text;
+        TxnStatus: Text;
+        InvoicedTransLbl: Label 'Invoiced Transaction';
+        VoidedTransLbl: Label 'Voided Transaction';
+        Estacion: Text;
+
 }

@@ -1,0 +1,223 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Report xmlns="http://schemas.microsoft.com/sqlserver/reporting/2016/01/reportdefinition" xmlns:rd="http://schemas.microsoft.com/SQLServer/reporting/reportdesigner">
+  <AutoRefresh>0</AutoRefresh>
+  <DataSources>
+    <DataSource Name="DataSource">
+      <ConnectionProperties>
+        <DataProvider>SQL</DataProvider>
+        <ConnectString />
+      </ConnectionProperties>
+      <rd:SecurityType>None</rd:SecurityType>
+    </DataSource>
+  </DataSources>
+  <ReportSections>
+    <ReportSection>
+      <Body>
+        <Height>2in</Height>
+        <Style />
+      </Body>
+      <Width>6.5in</Width>
+      <Page>
+        <Style />
+      </Page>
+    </ReportSection>
+  </ReportSections>
+  <ReportParameters>
+    <ReportParameter Name="l_ReportName">
+      <DataType>String</DataType>
+      <DefaultValue>
+        <Values>
+          <Value>l_ReportName</Value>
+        </Values>
+      </DefaultValue>
+      <Prompt>l_ReportName</Prompt>
+    </ReportParameter>
+    <ReportParameter Name="l_Page">
+      <DataType>String</DataType>
+      <DefaultValue>
+        <Values>
+          <Value>l_Page</Value>
+        </Values>
+      </DefaultValue>
+      <Prompt>l_Page</Prompt>
+    </ReportParameter>
+    <ReportParameter Name="l_Date">
+      <DataType>String</DataType>
+      <DefaultValue>
+        <Values>
+          <Value>l_Date</Value>
+        </Values>
+      </DefaultValue>
+      <Prompt>l_Date</Prompt>
+    </ReportParameter>
+    <ReportParameter Name="l_StoreNo">
+      <DataType>String</DataType>
+      <DefaultValue>
+        <Values>
+          <Value>l_StoreNo</Value>
+        </Values>
+      </DefaultValue>
+      <Prompt>l_StoreNo</Prompt>
+    </ReportParameter>
+    <ReportParameter Name="l_storeName">
+      <DataType>String</DataType>
+      <DefaultValue>
+        <Values>
+          <Value>l_storeName</Value>
+        </Values>
+      </DefaultValue>
+      <Prompt>l_storeName</Prompt>
+    </ReportParameter>
+    <ReportParameter Name="l_itemNo">
+      <DataType>String</DataType>
+      <DefaultValue>
+        <Values>
+          <Value>l_itemNo</Value>
+        </Values>
+      </DefaultValue>
+      <Prompt>l_itemNo</Prompt>
+    </ReportParameter>
+    <ReportParameter Name="l_itemDescription">
+      <DataType>String</DataType>
+      <DefaultValue>
+        <Values>
+          <Value>l_itemDescription</Value>
+        </Values>
+      </DefaultValue>
+      <Prompt>l_itemDescription</Prompt>
+    </ReportParameter>
+    <ReportParameter Name="l_quantity">
+      <DataType>String</DataType>
+      <DefaultValue>
+        <Values>
+          <Value>l_quantity</Value>
+        </Values>
+      </DefaultValue>
+      <Prompt>l_quantity</Prompt>
+    </ReportParameter>
+    <ReportParameter Name="l_uoM">
+      <DataType>String</DataType>
+      <DefaultValue>
+        <Values>
+          <Value>l_uoM</Value>
+        </Values>
+      </DefaultValue>
+      <Prompt>l_uoM</Prompt>
+    </ReportParameter>
+  </ReportParameters>
+  <Code>Public Function BlankZero(ByVal Value As Decimal)
+    if Value = 0 then
+        Return ""
+    end if
+    Return Value
+End Function
+
+Public Function BlankPos(ByVal Value As Decimal)
+    if Value &gt; 0 then
+        Return ""
+    end if
+    Return Value
+End Function
+
+Public Function BlankZeroAndPos(ByVal Value As Decimal)
+    if Value &gt;= 0 then
+        Return ""
+    end if
+    Return Value
+End Function
+
+Public Function BlankNeg(ByVal Value As Decimal)
+    if Value &lt; 0 then
+        Return ""
+    end if
+    Return Value
+End Function
+
+Public Function BlankNegAndZero(ByVal Value As Decimal)
+    if Value &lt;= 0 then
+        Return ""
+    end if
+    Return Value
+End Function
+</Code>
+  <Language>=User!Language</Language>
+  <ConsumeContainerWhitespace>true</ConsumeContainerWhitespace>
+  <rd:ReportUnitType>Inch</rd:ReportUnitType>
+  <rd:ReportID>0eeb6585-38ae-40f1-885b-8d50088d51b4</rd:ReportID>
+  <DataSets>
+    <DataSet Name="DataSet_Result">
+      <Fields>
+        <Field Name="COMPANYNAME">
+          <DataField>COMPANYNAME</DataField>
+        </Field>
+        <Field Name="FORMAT_TODAY_0_4_">
+          <DataField>FORMAT_TODAY_0_4_</DataField>
+        </Field>
+        <Field Name="GETFILTERS">
+          <DataField>GETFILTERS</DataField>
+        </Field>
+        <Field Name="Store_No">
+          <DataField>Store_No</DataField>
+        </Field>
+        <Field Name="Store_Name">
+          <DataField>Store_Name</DataField>
+        </Field>
+        <Field Name="POS_TerminalNo">
+          <DataField>POS_TerminalNo</DataField>
+        </Field>
+        <Field Name="Receipt_No_">
+          <DataField>Receipt_No_</DataField>
+        </Field>
+        <Field Name="Trans_Date">
+          <DataField>Trans_Date</DataField>
+        </Field>
+        <Field Name="Trans__Time">
+          <DataField>Trans__Time</DataField>
+        </Field>
+        <Field Name="Item_No">
+          <DataField>Item_No</DataField>
+        </Field>
+        <Field Name="Item_Description">
+          <DataField>Item_Description</DataField>
+        </Field>
+        <Field Name="Quantity">
+          <DataField>Quantity</DataField>
+        </Field>
+        <Field Name="QuantityFormat">
+          <DataField>QuantityFormat</DataField>
+        </Field>
+        <Field Name="Trans_UoM">
+          <DataField>Trans_UoM</DataField>
+        </Field>
+        <Field Name="Net_Amount">
+          <DataField>Net_Amount</DataField>
+        </Field>
+        <Field Name="Net_AmountFormat">
+          <DataField>Net_AmountFormat</DataField>
+        </Field>
+        <Field Name="Costo">
+          <DataField>Costo</DataField>
+        </Field>
+        <Field Name="CostoFormat">
+          <DataField>CostoFormat</DataField>
+        </Field>
+        <Field Name="CostoUnitario">
+          <DataField>CostoUnitario</DataField>
+        </Field>
+        <Field Name="CostoUnitarioFormat">
+          <DataField>CostoUnitarioFormat</DataField>
+        </Field>
+        <Field Name="Qty__per_Unit_of_Measure">
+          <DataField>Qty__per_Unit_of_Measure</DataField>
+        </Field>
+        <Field Name="Qty__per_Unit_of_MeasureFormat">
+          <DataField>Qty__per_Unit_of_MeasureFormat</DataField>
+        </Field>
+      </Fields>
+      <Query>
+        <DataSourceName>DataSource</DataSourceName>
+        <CommandText />
+      </Query>
+    </DataSet>
+  </DataSets>
+</Report>

@@ -309,6 +309,9 @@ End Function
         <Field Name="NCF_OPT">
           <DataField>NCF_OPT</DataField>
         </Field>
+        <Field Name="Estacion">
+          <DataField>Estacion</DataField>
+        </Field>
       </Fields>
       <Query>
         <DataSourceName>DataSource</DataSourceName>

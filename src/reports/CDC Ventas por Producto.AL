@@ -62,6 +62,23 @@ report 50602 "CDC Ventas por Producto"
                 column(Qty__per_Unit_of_Measure; "Qty. per Unit of Measure")
                 {
                 }
+                column(Code;Code)
+                {
+                }
+            }
+            dataitem("BOM Component"; "BOM Component")
+            {
+                DataItemLink = "Parent Item No." = field("Item No.");
+                // DataItemTableView = where("Unit of Measure Code" = const('ENT'));
+                column(LSC_Item_No_;"LSC Item No.")
+                {
+                }
+                column(Quantity_per; "Quantity per")
+                {
+                }
+                column(Unit_of_Measure_Code; "Unit of Measure Code")
+                {
+                }
             }
             // column(F_Conversion; Conversion)
             // {
@@ -85,9 +102,10 @@ report 50602 "CDC Ventas por Producto"
             column(Costo; Item."Unit Cost")
             {
             }
-            // column(CostoUnitario; CostAmount)
-            // {
-            // }
+            column(CostoUnitario; CostAmount)
+            {
+                DecimalPlaces = 5;
+            }
             // column(CostoTotal; CostAmount * (Quantity * -1))
             // {
             // }
@@ -180,24 +198,24 @@ report 50602 "CDC Ventas por Producto"
                 Store.Get("Store No.");
 
                 // // Calcular Costo del Producto segun la tabla movimiento al Valor (Value Entry)
-                // ValueEntry.Reset();
-                // ValueEntry.SetRange("Posting Date", "Trans. Date");
+                ValueEntry.Reset();
+                ValueEntry.SetRange("Posting Date", "Trans. Date");
                 // // ValueEntry.SetRange("Location Code", "Store No.");
-                // ValueEntry.SetRange("Item No.", "Item No.");
-                // ValueEntry.SetRange("Item Ledger Entry Type", ValueEntry."Item Ledger Entry Type"::Sale);
+                ValueEntry.SetRange("Item No.", "Item No.");
+                ValueEntry.SetRange("Item Ledger Entry Type", ValueEntry."Item Ledger Entry Type"::Sale);
 
                 // // SumCost := 0;
-                // ValueEntry.CalcSums("Cost Posted to G/L", "Valued Quantity");
+                ValueEntry.CalcSums("Cost Posted to G/L", "Item Ledger Entry Quantity");
 
-                // IF ValueEntry."Valued Quantity" = 0 THEN
-                //     ValueEntry."Valued Quantity" := 1
-                // ELSE
+                IF ValueEntry."Item Ledger Entry Quantity" = 0 THEN
+                    ValueEntry."Item Ledger Entry Quantity" := 1
+                ELSE
 
-                // if ValueEntry."Cost Posted to G/L" <> 0 then begin
-                //     CostAmount := ValueEntry."Cost Posted to G/L" / ValueEntry."Valued Quantity";
-                // end else begin
-                //     CostAmount := 0;
-                // end;
+                if ValueEntry."Cost Posted to G/L" <> 0 then begin
+                    CostAmount := ValueEntry."Cost Posted to G/L" / ValueEntry."Item Ledger Entry Quantity";
+                end else begin
+                    CostAmount := 0;
+                end;
 
                 // ValueEntry.SetFilter("Item Ledger Entry Type",  "SALE");
 
@@ -272,7 +290,7 @@ report 50602 "CDC Ventas por Producto"
     var
         Store: Record "LSC Store";
         Item: Record Item;
-        // ValueEntry: Record "Value Entry";
+        ValueEntry: Record "Value Entry";
         // SalesEntry2: Record "LSC Trans. Sales Entry";
         // Item2: Record Item;
 
@@ -282,6 +300,6 @@ report 50602 "CDC Ventas por Producto"
         // PrevItemNo: Code[20];
         // TotalCost: Decimal;
         // IsMainItem: Boolean;
-        // CostAmount: Decimal;
+        CostAmount: Decimal;
 
 }

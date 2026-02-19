@@ -201,11 +201,32 @@ End Function
         <Field Name="CostoFormat">
           <DataField>CostoFormat</DataField>
         </Field>
+        <Field Name="CostoUnitario">
+          <DataField>CostoUnitario</DataField>
+        </Field>
+        <Field Name="CostoUnitarioFormat">
+          <DataField>CostoUnitarioFormat</DataField>
+        </Field>
         <Field Name="Qty__per_Unit_of_Measure">
           <DataField>Qty__per_Unit_of_Measure</DataField>
         </Field>
         <Field Name="Qty__per_Unit_of_MeasureFormat">
           <DataField>Qty__per_Unit_of_MeasureFormat</DataField>
+        </Field>
+        <Field Name="Code">
+          <DataField>Code</DataField>
+        </Field>
+        <Field Name="LSC_Item_No_">
+          <DataField>LSC_Item_No_</DataField>
+        </Field>
+        <Field Name="Quantity_per">
+          <DataField>Quantity_per</DataField>
+        </Field>
+        <Field Name="Quantity_perFormat">
+          <DataField>Quantity_perFormat</DataField>
+        </Field>
+        <Field Name="Unit_of_Measure_Code">
+          <DataField>Unit_of_Measure_Code</DataField>
         </Field>
       </Fields>
       <Query>
